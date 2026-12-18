@@ -1,0 +1,12 @@
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\bin\Debug\net10.0\Logistics.Domain.deps.json
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\bin\Debug\net10.0\Logistics.Domain.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\bin\Debug\net10.0\Logistics.Domain.pdb
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistics.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistics.Domain.AssemblyInfoInputs.cache
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistics.Domain.AssemblyInfo.cs
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistics.Domain.csproj.CoreCompileInputs.cache
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistics.Domain.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\refint\Logistics.Domain.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistics.Domain.pdb
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\ref\Logistics.Domain.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Domain\obj\Debug\net10.0\Logistic.86094AC9.Up2Date

@@ -1,0 +1,17 @@
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Infrastructure.deps.json
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Infrastructure.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Infrastructure.pdb
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Application.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Domain.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Domain.pdb
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\bin\Debug\net10.0\Logistics.Application.pdb
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.csproj.AssemblyReference.cache
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.AssemblyInfoInputs.cache
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.AssemblyInfo.cs
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.csproj.CoreCompileInputs.cache
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistic.CD8B545E.Up2Date
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\refint\Logistics.Infrastructure.dll
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\Logistics.Infrastructure.pdb
+E:\Pruebas\Prueba tecnica - Desarrollo Full Stack\backend\Logistics.Infrastructure\obj\Debug\net10.0\ref\Logistics.Infrastructure.dll
