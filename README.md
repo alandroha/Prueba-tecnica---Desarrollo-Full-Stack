@@ -17,11 +17,39 @@ Aplicación Full Stack para la gestión de **admisión, liquidación, facturaci�
 .
 ├── backend/
 │   ├── Logistics.slnx
-│   ├── Logistics.Domain/           # Entidades, reglas de negocio puras y excepciones de dominio
-│   ├── Logistics.Application/      # Casos de uso, DTOs y puertos
-│   ├── Logistics.Infrastructure/   # Adaptadores de salida (persistencia, JWT, Data Seeding)
-│   └── Logistics.API/              # Adaptadores de entrada (Controllers, Swagger, DI, IExceptionHandler)
-└── frontend/                       # Aplicación Angular 22+ (DDD & Signals)
+│   ├── Logistics.Domain/
+│   │   ├── Entities/
+│   │   ├── ValueObjects/
+│   │   ├── Enums/
+│   │   ├── Exceptions/
+│   │   └── Services/
+│   ├── Logistics.Application/
+│   │   ├── Interfaces/
+│   │   │   ├── Repositories/
+│   │   │   └── Services/
+│   │   ├── Features/
+│   │   │   ├── Authentication/
+│   │   │   ├── Shipments/
+│   │   │   ├── Billing/
+│   │   │   └── Reports/
+│   │   ├── DTOs/
+│   │   └── Validators/
+│   ├── Logistics.Infrastructure/
+│   │   ├── Persistence/
+│   │   │   ├── Context/
+│   │   │   ├── Configurations/
+│   │   │   ├── Repositories/
+│   │   │   └── Seed/
+│   │   ├── Security/
+│   │   └── DependencyInjection.cs
+│   └── Logistics.API/
+│       ├── Controllers/
+│       ├── Middleware/
+│       ├── Extensions/
+│       └── Program.cs
+├── frontend/
+└── tests/
+    └── Logistics.Domain.Tests/
 ```
 
 ---
@@ -55,8 +83,8 @@ ng serve
 
 El sistema aprovisiona automáticamente un usuario de prueba mediante **Data Seeding idempotente** en la capa de Infraestructura (con contraseña almacenada en hash):
 
-* **Usuario:** `<!-- TODO: completar con el username del Data Seeding -->`
-* **Contraseña:** `<!-- TODO: completar con la contraseña en texto plano del usuario de prueba -->`
+* **Usuario:** `operador.logistica`
+* **Contraseña:** `Logistica2026!`
 
 ---
 
