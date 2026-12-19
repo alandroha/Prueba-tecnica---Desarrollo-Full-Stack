@@ -1,0 +1,75 @@
+<div class="shipment-page">
+  <header class="page-header">
+    <div>
+      <h1>Registro de Envío</h1>
+      <p>Captura los datos del remitente, destinatario y paquete con validación estricta en tiempo real.</p>
+    </div>
+  </header>
+
+  @if (apiError(); as error) {
+  <div class="banner-error" role="alert">
+    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+    <span>{{ error }}</span>
+  </div>
+  }
+
+  @if (createdShipment(); as result) {
+  <section class="confirmation-card" aria-live="polite">
+    <div class="confirmation-header">
+      <div class="confirmation-badge">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <span>Envío registrado exitosamente</span>
+      </div>
+      <div class="waybill-box">
+        <span class="waybill-label">Número de Remesa</span>
+        <strong class="waybill-number">{{ result.waybillNumber }}</strong>
+      </div>
+    </div>
+
+    <div class="liquidation-summary">
+      <div class="summary-item">
+        <span>Volumen</span>
+        <strong>{{ result.volumeM3 | number: '1.3-3' }} m³</strong>
+      </div>
+      <div class="summary-item">
+        <span>Valor Bruto</span>
+        <strong>{{ result.grossValue | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
+      </div>
+      <div class="summary-item">
+        <span>Recargo ({{ result.appliedSurchargePercentage }}%)</span>
+        <strong>{{ result.declaredValueCharge | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
+      </div>
+      <div class="summary-item">
+        <span>IVA ({{ result.appliedVatPercentage }}%)</span>
+        <strong>{{ result.vatAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
+      </div>
+      <div class="summary-item total">
+        <span>Total a Pagar</span>
+        <strong>{{ result.totalAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
+      </div>
+    </div>
+
+    <div class="confirmation-actions">
+      <button type="button" class="btn-secondary" (click)="resetForm()">
+        <i class="bi bi-plus-circle" aria-hidden="true"></i>
+        <span>Registrar otro envío</span>
+      </button>
+    </div>
+  </section>
+  }
+
+  <form (ngSubmit)="submit()" novalidate class="shipment-form">
+    <app-sender-form [cities]="cities()" [documentTypes]="documentTypes" />
+
+    <app-recipient-form [cities]="cities()" [documentTypes]="documentTypes" />
+
+    <app-package-form [parameters]="parameters()" />
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting()">
+        <i class="bi bi-check2-circle" aria-hidden="true"></i>
+        <span>{{ isSubmitting() ? 'Procesando envío...' : 'Registrar envío' }}</span>
+      </button>
+    </div>
+  </form>
+</div>

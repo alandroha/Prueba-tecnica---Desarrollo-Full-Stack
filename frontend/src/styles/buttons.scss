@@ -1,0 +1,28 @@
+button {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background-color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-primary {
+    border: 1px solid var(--btn-primary);
+    color: var(--btn-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-primary);
+    color: white;
+}

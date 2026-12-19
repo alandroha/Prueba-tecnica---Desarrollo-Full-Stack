@@ -1,0 +1,147 @@
+<section class="form-card" [formGroup]="form">
+  <div class="card-title">
+    <i class="bi bi-person-down" aria-hidden="true"></i>
+    <h2>Destinatario (Destino)</h2>
+  </div>
+
+  <div class="form-grid">
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('documentType')">
+        <select id="recipient-doc-type" class="form-input" formControlName="documentType">
+          @for (type of documentTypes(); track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+        </select>
+        <label for="recipient-doc-type" class="form-label">Tipo de Documento *</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('documentNumber')">
+        <input
+          id="recipient-doc-num"
+          type="text"
+          class="form-input"
+          formControlName="documentNumber"
+          [appStrictInput]="docInputMode()"
+          placeholder=" "
+        />
+        <label for="recipient-doc-num" class="form-label">Número de Documento *</label>
+      </div>
+      @if (isInvalid('documentNumber')) {
+        <span class="field-error">Número de documento obligatorio.</span>
+      }
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('firstName')">
+        <input
+          id="recipient-first-name"
+          type="text"
+          class="form-input"
+          formControlName="firstName"
+          appStrictInput="letters"
+          placeholder=" "
+        />
+        <label for="recipient-first-name" class="form-label">Primer Nombre *</label>
+      </div>
+      @if (isInvalid('firstName')) {
+        <span class="field-error">Obligatorio (solo letras).</span>
+      }
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('middleName')">
+        <input
+          id="recipient-middle-name"
+          type="text"
+          class="form-input"
+          formControlName="middleName"
+          appStrictInput="letters"
+          placeholder=" "
+        />
+        <label for="recipient-middle-name" class="form-label">Segundo Nombre</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('lastName')">
+        <input
+          id="recipient-last-name"
+          type="text"
+          class="form-input"
+          formControlName="lastName"
+          appStrictInput="letters"
+          placeholder=" "
+        />
+        <label for="recipient-last-name" class="form-label">Primer Apellido *</label>
+      </div>
+      @if (isInvalid('lastName')) {
+        <span class="field-error">Obligatorio (solo letras).</span>
+      }
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('secondLastName')">
+        <input
+          id="recipient-second-last-name"
+          type="text"
+          class="form-input"
+          formControlName="secondLastName"
+          appStrictInput="letters"
+          placeholder=" "
+        />
+        <label for="recipient-second-last-name" class="form-label">Segundo Apellido</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('cityCode')">
+        <select id="recipient-city" class="form-input" formControlName="cityCode">
+          <option value="" disabled>Seleccione una ciudad...</option>
+          @for (city of cities(); track city.code) {
+            <option [value]="city.code">{{ city.name }} ({{ city.department }})</option>
+          }
+        </select>
+        <label for="recipient-city" class="form-label">Ciudad Destino *</label>
+      </div>
+      @if (isInvalid('cityCode')) {
+        <span class="field-error">Selecciona la ciudad de destino.</span>
+      }
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('address')">
+        <input
+          id="recipient-address"
+          type="text"
+          class="form-input"
+          formControlName="address"
+          appStrictInput="address"
+          placeholder=" "
+        />
+        <label for="recipient-address" class="form-label">Dirección Destino *</label>
+      </div>
+      @if (isInvalid('address')) {
+        <span class="field-error">La dirección es obligatoria.</span>
+      }
+    </div>
+
+    <div class="field-group">
+      <div class="form-div" [class.error]="isInvalid('phone')">
+        <input
+          id="recipient-phone"
+          type="text"
+          class="form-input"
+          formControlName="phone"
+          appStrictInput="digits"
+          placeholder=" "
+        />
+        <label for="recipient-phone" class="form-label">Teléfono *</label>
+      </div>
+      @if (isInvalid('phone')) {
+        <span class="field-error">Obligatorio (solo números).</span>
+      }
+    </div>
+  </div>
+</section>

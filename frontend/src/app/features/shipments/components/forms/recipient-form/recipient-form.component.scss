@@ -1,0 +1,60 @@
+@use '../../../../../../styles/inputs.scss';
+
+.form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  margin-bottom: .5rem;
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+
+    i {
+      font-size: 1.2rem;
+      color: var(--btn-primary, #106ee2);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem 1rem;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  .form-input {
+    box-sizing: border-box;
+    background-color: var(--background-color-input, #ffffff);
+  }
+}
+
+.field-error {
+  font-size: 0.76rem;
+  color: var(--bg-second, #a21916);
+}
