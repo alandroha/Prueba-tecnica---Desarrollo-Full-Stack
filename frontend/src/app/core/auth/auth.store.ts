@@ -73,7 +73,7 @@ export class AuthStore {
         }),
         finalize(() => this._isLoading.set(false))
       )
-      .subscribe();
+      .subscribe({ error: () => undefined });
   }
 
   // 🔹 [Oscar Herrera] Limpia el estado de autenticación y redirige a la pantalla de inicio de sesión.

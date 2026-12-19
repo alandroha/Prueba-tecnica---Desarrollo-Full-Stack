@@ -19,11 +19,11 @@
       <strong class="kpi-value">{{ filteredCount() }} de {{ totalCount() }}</strong>
       <small class="kpi-sub">
         @if (searchTerm().trim()) {
-          Coincidencias con "{{ searchTerm().trim() }}"
+        Coincidencias con "{{ searchTerm().trim() }}"
         } @else if (hasDateFilter()) {
-          Rango: {{ dateFrom() || 'Inicio' }} – {{ dateTo() || 'Hoy' }}
+        Rango: {{ dateFrom() || 'Inicio' }} – {{ dateTo() || 'Hoy' }}
         } @else {
-          Sin filtros activos
+        Sin filtros activos
         }
       </small>
     </div>

@@ -3,4 +3,8 @@
   <Project Path="Logistics.Application/Logistics.Application.csproj" />
   <Project Path="Logistics.Domain/Logistics.Domain.csproj" />
   <Project Path="Logistics.Infrastructure/Logistics.Infrastructure.csproj" />
+  <Project Path="tests/Logistics.API.IntegrationTests/Logistics.API.IntegrationTests.csproj" />
+  <Project Path="tests/Logistics.Application.Tests/Logistics.Application.Tests.csproj" />
+  <Project Path="tests/Logistics.Domain.Tests/Logistics.Domain.Tests.csproj" />
+  <Project Path="tests/Logistics.Infrastructure.Tests/Logistics.Infrastructure.Tests.csproj" />
 </Solution>
