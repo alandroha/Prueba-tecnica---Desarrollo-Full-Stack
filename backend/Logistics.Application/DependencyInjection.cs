@@ -1,4 +1,5 @@
 using Logistics.Application.Features.Authentication;
+using Logistics.Application.Features.Billing;
 using Logistics.Application.Features.Cities;
 using Logistics.Application.Features.Parameters;
 using Logistics.Application.Features.Shipments;
@@ -20,6 +21,8 @@ public static class DependencyInjection
         services.AddScoped<CreateShipmentUseCase>();
         services.AddScoped<CitiesUseCase>();
         services.AddScoped<ParametersUseCase>();
+        services.AddScoped<WaybillDocumentUseCase>();
+        services.AddScoped<InvoiceDocumentUseCase>();
 
         return services;
     }

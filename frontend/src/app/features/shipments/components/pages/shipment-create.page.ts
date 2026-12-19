@@ -1,9 +1,13 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, HostListener, inject, OnInit, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { finalize, interval } from 'rxjs';
+import { InvoiceModalComponent } from '../../../billing/components/modals/invoice-modal/invoice-modal.component';
+import { WaybillModalComponent } from '../../../billing/components/modals/waybill-modal/waybill-modal.component';
+import { InvoiceDocument, WaybillDocument } from '../../../billing/models/billing.models';
+import { BillingApiService } from '../../../billing/services/billing-api.service';
 import { PackageFormComponent } from '../forms/package-form/package-form.component';
 import { RecipientFormComponent } from '../forms/recipient-form/recipient-form.component';
 import { SenderFormComponent } from '../forms/sender-form/sender-form.component';
@@ -21,17 +25,19 @@ import { ShipmentsApiService } from '../../services/shipments-api.service';
   standalone: true,
   imports: [
     CurrencyPipe,
-    DecimalPipe,
     FormsModule,
     SenderFormComponent,
     RecipientFormComponent,
     PackageFormComponent,
+    WaybillModalComponent,
+    InvoiceModalComponent,
   ],
   templateUrl: './shipment-create.page.html',
   styleUrl: './shipment-create.page.scss',
 })
 export class ShipmentCreatePage implements OnInit {
   private readonly shipmentsApi = inject(ShipmentsApiService);
+  private readonly billingApi = inject(BillingApiService);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly senderForm = viewChild.required(SenderFormComponent);
@@ -43,8 +49,12 @@ export class ShipmentCreatePage implements OnInit {
   readonly cities = signal<CityItem[]>([]);
   readonly parameters = signal<LiquidationParametersConfig | null>(null);
   readonly isSubmitting = signal(false);
+  readonly isLoadingDocument = signal(false);
+  readonly copiedWaybill = signal(false);
   readonly apiError = signal<string | null>(null);
   readonly createdShipment = signal<CreateShipmentResult | null>(null);
+  readonly activeWaybill = signal<WaybillDocument | null>(null);
+  readonly activeInvoice = signal<InvoiceDocument | null>(null);
 
   // 🔹 [Oscar Herrera] Carga el catálogo de ciudades capitales, los límites vigentes e inicia el polling periódico de parámetros.
   ngOnInit(): void {
@@ -99,10 +109,57 @@ export class ShipmentCreatePage implements OnInit {
   // 🔹 [Oscar Herrera] Reinicia los tres formularios hijos para registrar una nueva remesa.
   resetForm(): void {
     this.createdShipment.set(null);
+    this.activeWaybill.set(null);
+    this.activeInvoice.set(null);
     this.apiError.set(null);
     this.senderForm().reset();
     this.recipientForm().reset();
     this.packageForm().reset();
+  }
+
+  // 🔹 [Oscar Herrera] Consulta y despliega el formato de impresión de la Remesa (Guía) para la venta actual.
+  openWaybill(waybillNumber: number): void {
+    this.apiError.set(null);
+    this.isLoadingDocument.set(true);
+    this.billingApi
+      .loadWaybill(waybillNumber)
+      .pipe(finalize(() => this.isLoadingDocument.set(false)))
+      .subscribe({
+        next: (doc) => {
+          this.activeInvoice.set(null);
+          this.activeWaybill.set(doc);
+        },
+        error: () => this.apiError.set('No se pudo cargar el formato de impresión de la remesa.'),
+      });
+  }
+
+  // 🔹 [Oscar Herrera] Consulta y despliega la Factura de Venta emitida a nombre del remitente.
+  openInvoice(waybillNumber: number): void {
+    this.apiError.set(null);
+    this.isLoadingDocument.set(true);
+    this.billingApi
+      .loadInvoice(waybillNumber)
+      .pipe(finalize(() => this.isLoadingDocument.set(false)))
+      .subscribe({
+        next: (inv) => {
+          this.activeWaybill.set(null);
+          this.activeInvoice.set(inv);
+        },
+        error: () => this.apiError.set('No se pudo generar la factura de venta.'),
+      });
+  }
+
+  // 🔹 [Oscar Herrera] Cierra el modal de vista previa e impresión de remesa o factura.
+  closeDocumentModal(): void {
+    this.activeWaybill.set(null);
+    this.activeInvoice.set(null);
+  }
+
+  // 🔹 [Oscar Herrera] Copia el número de remesa al portapapeles y muestra confirmación temporal.
+  copyWaybillNumber(waybillNumber: number): void {
+    void navigator.clipboard?.writeText(String(waybillNumber));
+    this.copiedWaybill.set(true);
+    setTimeout(() => this.copiedWaybill.set(false), 1800);
   }
 
   // 🔹 [Oscar Herrera] Consulta el listado de ciudades capitales desde GET /api/cities.

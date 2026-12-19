@@ -1,6 +1,7 @@
 using Logistics.Application.Interfaces.Repositories;
 using Logistics.Domain.Entities;
 using Logistics.Infrastructure.Persistence.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace Logistics.Infrastructure.Persistence.Repositories;
 
@@ -12,5 +13,15 @@ public sealed class ShipmentRepository(LogisticsDbContext context) : IShipmentRe
         await context.Shipments.AddAsync(shipment, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
         return shipment;
+    }
+
+    // 🔹 [Oscar Herrera] Consulta un envío por su número de remesa usando AsNoTracking para impresión de guía y factura.
+    public async Task<Shipment?> FindByWaybillNumberAsync(
+        long waybillNumber,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Shipments
+            .AsNoTracking()
+            .FirstOrDefaultAsync(s => s.WaybillNumber == waybillNumber, cancellationToken);
     }
 }

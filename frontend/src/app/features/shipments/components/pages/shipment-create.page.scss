@@ -38,118 +38,195 @@
 .confirmation-card {
   background: #ffffff;
   border: 1px solid #bbf7d0;
-  border-left: 5px solid var(--complete-state, #18b12c);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
-.confirmation-header {
+.confirmation-banner {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  padding: 0.9rem 1.4rem;
+  background: #ecfdf5;
+  border-bottom: 1px solid #d1fae5;
 
   .confirmation-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     color: #166534;
-    font-weight: 700;
-    font-size: 1.05rem;
+    font-weight: 300;
+    font-size: 1rem;
+
+    i {
+      font-size: 1.15rem;
+    }
   }
 
-  .waybill-box {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    background: #f0fdf4;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-
-    .waybill-label {
-      font-size: 0.75rem;
-      color: #15803d;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .waybill-number {
-      font-size: 1.35rem;
-      color: #14532d;
-    }
+  .confirmed-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 1rem;
+    border-radius: 999px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #15803d;
+    font-size: 0.78rem;
+    font-weight: 600;
   }
 }
 
-.liquidation-summary {
+.confirmation-body {
+  padding: 1.4rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.25rem;
+  align-items: center;
 
-  .summary-item {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
 
-    span {
-      font-size: 0.78rem;
+.confirmation-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
+  .confirmation-copy {
+    strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.86rem;
       color: #64748b;
     }
+  }
 
-    strong {
-      font-size: 1rem;
-      color: #0f172a;
+  .doc-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
+
+.waybill-ticket {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .ticket-top {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #dcfce7;
+
+    .waybill-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 0.15rem;
     }
 
-    &.total {
-      background: rgba(16, 110, 226, 0.08);
-      border-color: rgba(16, 110, 226, 0.3);
+    .waybill-number-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
 
-      strong {
-        color: var(--btn-primary, #106ee2);
+      .waybill-number {
+        font-size: 1.6rem;
+        color: #15803d;
+        line-height: 1.15;
+      }
+
+      .copy-btn {
+        background: transparent;
+        border: 1px solid #bbf7d0;
+        border-radius: 6px;
+        color: #475569;
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        padding: 0 !important;
+
+        &:hover {
+          background: #dcfce7;
+          color: #14532d;
+        }
       }
     }
   }
-}
 
-.confirmation-actions {
-  display: flex;
-  justify-content: flex-end;
-}
+  .ticket-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
-  font-weight: 600;
-  cursor: pointer;
-  gap: .5rem;
+    .ticket-total {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
 
-  &:hover {
-    background: #f8fafc;
+      span {
+        font-size: 0.84rem;
+        color: #166534;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+
+        i {
+          color: #16a34a;
+        }
+      }
+
+      small {
+        font-size: 0.72rem;
+        color: #64748b;
+      }
+    }
+
+    .barcode-bars {
+      width: 68px;
+      height: 26px;
+      opacity: 0.55;
+      background: repeating-linear-gradient(90deg,
+          #334155 0 2px,
+          transparent 2px 4px,
+          #334155 4px 7px,
+          transparent 7px 9px,
+          #334155 9px 10px,
+          transparent 10px 13px);
+    }
   }
+}
 
-  i {
-    font-size: 1rem;
+@media print {
+
+  .page-header,
+  .banner-error,
+  .confirmation-card,
+  .shipment-form {
+    display: none !important;
   }
 }
 
 .shipment-form {
   display: flex;
   flex-direction: column;
-
 }
 
 .form-actions {

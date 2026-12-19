@@ -1,0 +1,108 @@
+@if (invoice(); as inv) {
+<div class="modal-backdrop" (click)="close()">
+  <div class="modal-shell" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+    <div class="modal-toolbar no-print">
+      <span class="toolbar-title">
+        <i class="bi bi-receipt" aria-hidden="true"></i>
+        Formato de Impresión — Factura de Venta
+      </span>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-print" (click)="printDocument()">
+          <i class="bi bi-printer-fill" aria-hidden="true"></i>
+          <span>Imprimir</span>
+        </button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <button type="button" class="btn-close" (click)="close()" aria-label="Cerrar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="print-sheet">
+      <header class="sheet-header">
+        <div class="header-left">
+          <div class="brand-badge-box" aria-hidden="true">
+            <i class="bi bi-truck"></i>
+          </div>
+          <div>
+            <span class="company-tag">CADENA DE VALOR LOGÍSTICA</span>
+            <h2>Factura de Venta</h2>
+            <p>Fecha de emisión: {{ inv.issuedAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+          </div>
+        </div>
+
+        <div class="doc-number-box">
+          <span>N.° FACTURA</span>
+          <strong>{{ inv.invoiceNumber }}</strong>
+          <small>Remesa: {{ inv.waybillNumber }}</small>
+          <div class="confirmed-badge">
+            <i class="bi bi-check2" aria-hidden="true"></i>
+            Confirmada
+          </div>
+        </div>
+      </header>
+
+      <div class="billed-card">
+        <h3>TITULAR DE LA FACTURA (REMITENTE)</h3>
+        <div class="billed-grid">
+          <p><strong>Nombre / Razón Social</strong> {{ inv.billedTo.fullName }}</p>
+          <p><strong>Documento</strong> {{ inv.billedTo.documentType }} {{ inv.billedTo.documentNumber }}</p>
+          <p><strong>Ciudad</strong> {{ inv.billedTo.cityName }} ({{ inv.billedTo.department }})</p>
+          <p><strong>Dirección</strong> {{ inv.billedTo.address }}</p>
+          <p><strong>Teléfono</strong> {{ inv.billedTo.phone }}</p>
+          <p>
+            <strong>Trayecto</strong>
+            <span class="route-pill">
+              <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+              {{ inv.originCityName }} → {{ inv.destinationCityName }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th class="num">Valor (COP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Valor Bruto del Envío (Liquidación por peso)</td>
+              <td class="num">{{ inv.grossValue | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td>Cargo por Valor Declarado ({{ inv.appliedSurchargePercentage }}%)</td>
+              <td class="num">{{ inv.declaredValueCharge | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td>Subtotal Liquidado</td>
+              <td class="num">{{ inv.subtotal | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td>IVA ({{ inv.appliedVatPercentage }}%)</td>
+              <td class="num">{{ inv.vatAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>TOTAL A PAGAR (COP)</th>
+              <th class="num">{{ inv.totalAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <footer class="invoice-footer">
+        <div class="qr-placeholder">
+          <i class="bi bi-qr-code" aria-hidden="true"></i>
+          <span>Documento soporte de facturación · Cadena de Valor Logística</span>
+        </div>
+        <span class="page-ref">Página 1 de 1 · Ref: {{ inv.invoiceNumber }}</span>
+      </footer>
+    </div>
+  </div>
+</div>
+}

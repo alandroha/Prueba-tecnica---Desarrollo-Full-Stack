@@ -13,51 +13,6 @@
   </div>
   }
 
-  @if (createdShipment(); as result) {
-  <section class="confirmation-card" aria-live="polite">
-    <div class="confirmation-header">
-      <div class="confirmation-badge">
-        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-        <span>Envío registrado exitosamente</span>
-      </div>
-      <div class="waybill-box">
-        <span class="waybill-label">Número de Remesa</span>
-        <strong class="waybill-number">{{ result.waybillNumber }}</strong>
-      </div>
-    </div>
-
-    <div class="liquidation-summary">
-      <div class="summary-item">
-        <span>Volumen</span>
-        <strong>{{ result.volumeM3 | number: '1.3-3' }} m³</strong>
-      </div>
-      <div class="summary-item">
-        <span>Valor Bruto</span>
-        <strong>{{ result.grossValue | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Recargo ({{ result.appliedSurchargePercentage }}%)</span>
-        <strong>{{ result.declaredValueCharge | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
-      </div>
-      <div class="summary-item">
-        <span>IVA ({{ result.appliedVatPercentage }}%)</span>
-        <strong>{{ result.vatAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
-      </div>
-      <div class="summary-item total">
-        <span>Total a Pagar</span>
-        <strong>{{ result.totalAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
-      </div>
-    </div>
-
-    <div class="confirmation-actions">
-      <button type="button" class="btn-secondary" (click)="resetForm()">
-        <i class="bi bi-plus-circle" aria-hidden="true"></i>
-        <span>Registrar otro envío</span>
-      </button>
-    </div>
-  </section>
-  }
-
   <form (ngSubmit)="submit()" novalidate class="shipment-form">
     <app-sender-form [cities]="cities()" [documentTypes]="documentTypes" />
 
@@ -65,11 +20,84 @@
 
     <app-package-form [parameters]="parameters()" />
 
+    @if (!createdShipment()) {
     <div class="form-actions">
       <button type="submit" class="btn-primary" [disabled]="isSubmitting()">
         <i class="bi bi-check2-circle" aria-hidden="true"></i>
         <span>{{ isSubmitting() ? 'Procesando envío...' : 'Registrar envío' }}</span>
       </button>
     </div>
+    }
   </form>
+
+  @if (createdShipment(); as result) {
+  <section class="confirmation-card" aria-live="polite">
+    <div class="confirmation-banner">
+      <div class="confirmation-badge">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <span>Envío registrado exitosamente</span>
+      </div>
+      <span class="confirmed-pill">
+        <i class="bi bi-check2" aria-hidden="true"></i>
+        Confirmado
+      </span>
+    </div>
+
+    <div class="confirmation-body">
+      <div class="confirmation-left">
+        <div class="confirmation-copy">
+          <strong>Soporte listo para: {{ result.sender.firstName }} {{ result.sender.lastName }}</strong>
+          <p>El envío ha sido procesado y registrado en el sistema</p>
+        </div>
+
+        <div class="doc-buttons">
+          <button type="button" class="btn-primary" [disabled]="isLoadingDocument()"
+            (click)="openWaybill(result.waybillNumber)">
+            <i class="bi bi-printer-fill" aria-hidden="true"></i>
+            <span>Imprimir Remesa</span>
+          </button>
+
+          <button type="button" class="btn-secondary" [disabled]="isLoadingDocument()"
+            (click)="openInvoice(result.waybillNumber)">
+            <i class="bi bi-receipt" aria-hidden="true"></i>
+            <span>Generar Factura</span>
+          </button>
+
+          <button type="button" class="btn-third" (click)="resetForm()">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i>
+            <span>Registrar otro envío</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="waybill-ticket">
+        <div class="ticket-top">
+          <span class="waybill-label">NÚMERO DE REMESA</span>
+          <div class="waybill-number-row">
+            <strong class="waybill-number">{{ result.waybillNumber }}</strong>
+            <button type="button" class="copy-btn" (click)="copyWaybillNumber(result.waybillNumber)"
+              [title]="copiedWaybill() ? 'Copiado' : 'Copiar número de remesa'" aria-label="Copiar número de remesa">
+              <i class="bi" [class.bi-check2]="copiedWaybill()" [class.bi-copy]="!copiedWaybill()"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="ticket-bottom">
+          <div class="ticket-total">
+            <span>
+              Total confirmado:
+              <strong>{{ result.totalAmount | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
+              <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+            </span>
+            <small>Ref: LOG-{{ result.waybillNumber }}</small>
+          </div>
+          <div class="barcode-bars" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  }
+
+  <app-waybill-modal [waybill]="activeWaybill()" (closed)="closeDocumentModal()" />
+  <app-invoice-modal [invoice]="activeInvoice()" (closed)="closeDocumentModal()" />
 </div>
