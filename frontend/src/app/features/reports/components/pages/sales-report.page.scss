@@ -1,0 +1,60 @@
+.report-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.page-header {
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .count-pill {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--btn-primary, #106ee2);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: #475569;
+  }
+}
+
+.banner-error {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+@media print {
+  .page-header,
+  .banner-error,
+  app-sales-summary,
+  app-sales-table {
+    display: none !important;
+  }
+}

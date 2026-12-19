@@ -1,0 +1,175 @@
+<section class="table-card" aria-label="Tabla de ventas registradas">
+  <div class="table-toolbar">
+    <div class="field-group search-field">
+      <label class="field-label" for="sales-search">Buscar envío</label>
+      <div class="input-box">
+        <i class="bi bi-search input-icon" aria-hidden="true"></i>
+        <input id="sales-search" type="text" [value]="searchTerm()" (input)="onSearchInput($event)"
+          placeholder="Guía, ciudad o dirección..." />
+        @if (searchTerm()) {
+        <button type="button" class="toggle-btn" (click)="onClearSearch()" aria-label="Limpiar búsqueda">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="field-group date-field">
+      <label class="field-label" for="sales-date-from">Desde</label>
+      <div class="input-box">
+        <i class="bi bi-calendar-event input-icon" aria-hidden="true"></i>
+        <input id="sales-date-from" type="date" [value]="dateFrom()" [max]="dateTo() || null"
+          (change)="onDateFromInput($event)" />
+      </div>
+    </div>
+
+    <div class="field-group date-field">
+      <label class="field-label" for="sales-date-to">Hasta</label>
+      <div class="input-box">
+        <i class="bi bi-calendar-check input-icon" aria-hidden="true"></i>
+        <input id="sales-date-to" type="date" [value]="dateTo()" [min]="dateFrom() || null"
+          (change)="onDateToInput($event)" />
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      @if (hasDateFilter()) {
+      <button type="button" class="btn-clear-dates" (click)="onClearDates()" title="Limpiar rango de fechas"
+        aria-label="Limpiar rango de fechas">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+      }
+
+      <button type="button" class="btn-export" [disabled]="items().length === 0" (click)="exportCsv.emit()">
+        <i class="bi bi-download" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" class="btn-refresh" [disabled]="isLoading()" (click)="refresh.emit()">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading() && totalCount() === 0) {
+  <div class="empty-state">
+    <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+    <p>Cargando ventas registradas...</p>
+  </div>
+  } @else if (items().length === 0) {
+  <div class="empty-state">
+    <i class="bi bi-inbox" aria-hidden="true"></i>
+    <p>
+      {{
+      searchTerm() || hasDateFilter()
+      ? 'No se encontraron ventas que coincidan con los filtros aplicados.'
+      : 'Aún no hay ventas registradas.'
+      }}
+    </p>
+  </div>
+  } @else {
+  <div class="table-responsive">
+    <table class="sales-table">
+      <thead>
+        <tr>
+          <th>N.° Guía (Remesa)</th>
+          <th>Origen (Ciudad / Dirección)</th>
+          <th>Destino (Ciudad / Dirección)</th>
+          <th class="num-col">Peso</th>
+          <th class="num-col">Valor Declarado</th>
+          <th class="actions-col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of paginatedItems(); track item.waybillNumber) {
+        <tr>
+          <td>
+            <div class="waybill-cell">
+              <strong class="waybill-code">{{ item.waybillNumber }}</strong>
+              <small>{{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}</small>
+            </div>
+          </td>
+          <td>
+            <div class="route-cell">
+              <span class="pin-badge" aria-hidden="true">
+                <i class="bi bi-geo-alt"></i>
+              </span>
+              <div class="route-text">
+                <span class="city-name">
+                  {{ item.senderCityName }}
+                  @if (item.senderDepartment) {
+                  <small>({{ item.senderDepartment }})</small>
+                  }
+                </span>
+                <span class="address-line">{{ item.senderAddress }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="route-cell">
+              <span class="pin-badge" aria-hidden="true">
+                <i class="bi bi-geo-alt"></i>
+              </span>
+              <div class="route-text">
+                <span class="city-name">
+                  {{ item.recipientCityName }}
+                  @if (item.recipientDepartment) {
+                  <small>({{ item.recipientDepartment }})</small>
+                  }
+                </span>
+                <span class="address-line">{{ item.recipientAddress }}</span>
+              </div>
+            </div>
+          </td>
+          <td class="num-col">
+            <span class="metric-value">{{ item.weightKg | number: '1.2-2' }} kg</span>
+          </td>
+          <td class="num-col">
+            <span class="metric-value">{{ item.declaredValue | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</span>
+          </td>
+          <td class="actions-col">
+            <div class="row-actions">
+              <button type="button" class="btn-row-waybill" [disabled]="isLoadingDocument()"
+                (click)="printWaybill.emit(item.waybillNumber)">
+                <i class="bi bi-printer" aria-hidden="true"></i>
+                <span>Imprimir Guía</span>
+              </button>
+
+              <button type="button" class="btn-row-invoice" [disabled]="isLoadingDocument()"
+                (click)="printInvoice.emit(item.waybillNumber)">
+                <i class="bi bi-receipt" aria-hidden="true"></i>
+                <span>Imprimir Factura</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="table-footer">
+    <span class="footer-summary">
+      Mostrando <strong>{{ pageStart() }}–{{ pageEnd() }}</strong> de {{ items().length }} ventas registradas
+    </span>
+
+    @if (totalPages() > 1) {
+    <div class="pagination">
+      <button type="button" class="page-btn" [disabled]="safePage() === 1" (click)="goToPage(safePage() - 1)">
+        Anterior
+      </button>
+
+      @for (page of pageNumbers(); track page) {
+      <button type="button" class="page-btn num" [class.active]="page === safePage()" (click)="goToPage(page)">
+        {{ page }}
+      </button>
+      }
+
+      <button type="button" class="page-btn" [disabled]="safePage() === totalPages()"
+        (click)="goToPage(safePage() + 1)">
+        Siguiente
+      </button>
+    </div>
+    }
+  </footer>
+  }
+</section>

@@ -1,0 +1,42 @@
+<section class="kpi-grid" aria-label="Resumen del reporte de ventas">
+  <article class="kpi-card">
+    <div class="kpi-icon blue">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+    </div>
+    <div class="kpi-body">
+      <span class="kpi-label">Total Envíos</span>
+      <strong class="kpi-value">{{ totalCount() }}</strong>
+      <small class="kpi-sub">Ventas registradas</small>
+    </div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-icon green">
+      <i class="bi bi-funnel" aria-hidden="true"></i>
+    </div>
+    <div class="kpi-body">
+      <span class="kpi-label">Resultados Filtrados</span>
+      <strong class="kpi-value">{{ filteredCount() }} de {{ totalCount() }}</strong>
+      <small class="kpi-sub">
+        @if (searchTerm().trim()) {
+          Coincidencias con "{{ searchTerm().trim() }}"
+        } @else if (hasDateFilter()) {
+          Rango: {{ dateFrom() || 'Inicio' }} – {{ dateTo() || 'Hoy' }}
+        } @else {
+          Sin filtros activos
+        }
+      </small>
+    </div>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-icon indigo">
+      <i class="bi bi-currency-dollar" aria-hidden="true"></i>
+    </div>
+    <div class="kpi-body">
+      <span class="kpi-label">Valor Declarado (Vista)</span>
+      <strong class="kpi-value highlight">{{ totalDeclared() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
+      <small class="kpi-sub">COP · En pantalla</small>
+    </div>
+  </article>
+</section>

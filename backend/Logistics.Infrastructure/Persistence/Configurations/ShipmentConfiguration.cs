@@ -56,5 +56,15 @@ public sealed class ShipmentConfiguration : IEntityTypeConfiguration<Shipment>
         builder.Property(e => e.VatAmount).HasColumnName("ValorIva").HasPrecision(18, 2).IsRequired();
         builder.Property(e => e.TotalAmount).HasColumnName("TotalPagar").HasPrecision(18, 2).IsRequired();
         builder.Property(e => e.UserId).HasColumnName("UsuarioId");
+
+        builder.HasOne(e => e.SenderCity)
+            .WithMany()
+            .HasForeignKey(e => e.SenderCityCode)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(e => e.RecipientCity)
+            .WithMany()
+            .HasForeignKey(e => e.RecipientCityCode)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

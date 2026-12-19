@@ -4,11 +4,9 @@ using Logistics.Domain.Exceptions;
 
 namespace Logistics.Application.Features.Billing;
 
-public sealed class WaybillDocumentUseCase(
-    IShipmentRepository shipmentRepository,
-    ICityRepository cityRepository)
+public sealed class WaybillDocumentUseCase(IShipmentRepository shipmentRepository)
 {
-    // 🔹 [Oscar Herrera] Construye el soporte de Remesa (Guía) con los datos completos de remitente, destinatario, ciudades y paquete.
+    // 🔹 [Oscar Herrera] Construye el soporte de Remesa (Guía) en una sola consulta usando las ciudades cargadas por Include.
     public async Task<WaybillDocumentResponse> ExecuteAsync(
         long waybillNumber,
         CancellationToken cancellationToken = default)
@@ -16,11 +14,8 @@ public sealed class WaybillDocumentUseCase(
         var shipment = await shipmentRepository.FindByWaybillNumberAsync(waybillNumber, cancellationToken)
             ?? throw new NotFoundDomainException($"No existe un envío registrado con el número de remesa {waybillNumber}.");
 
-        var cities = (await cityRepository.ListActiveAsync(cancellationToken))
-            .ToDictionary(c => c.Code, c => c);
-
-        cities.TryGetValue(shipment.SenderCityCode, out var senderCity);
-        cities.TryGetValue(shipment.RecipientCityCode, out var recipientCity);
+        var senderCity = shipment.SenderCity;
+        var recipientCity = shipment.RecipientCity;
 
         var senderFullName = JoinFullName(
             shipment.SenderFirstName,

@@ -45,6 +45,9 @@ public sealed class Shipment
 
     public Guid? UserId { get; private set; }
 
+    public City? SenderCity { get; private set; }
+    public City? RecipientCity { get; private set; }
+
     private Shipment() { }
 
     // 🔹 [Oscar Herrera] Construye una entidad Shipment válida con remitente, destinatario, dimensiones y liquidación calculada por el Dominio.

@@ -2,6 +2,7 @@ using Logistics.Application.Features.Authentication;
 using Logistics.Application.Features.Billing;
 using Logistics.Application.Features.Cities;
 using Logistics.Application.Features.Parameters;
+using Logistics.Application.Features.Reports;
 using Logistics.Application.Features.Shipments;
 using Logistics.Application.Validators;
 using Logistics.Domain.Services;
@@ -23,6 +24,7 @@ public static class DependencyInjection
         services.AddScoped<ParametersUseCase>();
         services.AddScoped<WaybillDocumentUseCase>();
         services.AddScoped<InvoiceDocumentUseCase>();
+        services.AddScoped<SalesReportUseCase>();
 
         return services;
     }

@@ -4,11 +4,9 @@ using Logistics.Domain.Exceptions;
 
 namespace Logistics.Application.Features.Billing;
 
-public sealed class InvoiceDocumentUseCase(
-    IShipmentRepository shipmentRepository,
-    ICityRepository cityRepository)
+public sealed class InvoiceDocumentUseCase(IShipmentRepository shipmentRepository)
 {
-    // 🔹 [Oscar Herrera] Genera la factura de venta emitida SIEMPRE a nombre del remitente con valor bruto, IVA y valor total.
+    // 🔹 [Oscar Herrera] Genera la factura de venta emitida SIEMPRE a nombre del remitente en una sola consulta usando las ciudades incluidas.
     public async Task<InvoiceDocumentResponse> ExecuteAsync(
         long waybillNumber,
         CancellationToken cancellationToken = default)
@@ -16,11 +14,8 @@ public sealed class InvoiceDocumentUseCase(
         var shipment = await shipmentRepository.FindByWaybillNumberAsync(waybillNumber, cancellationToken)
             ?? throw new NotFoundDomainException($"No existe un envío registrado con el número de remesa {waybillNumber}.");
 
-        var cities = (await cityRepository.ListActiveAsync(cancellationToken))
-            .ToDictionary(c => c.Code, c => c);
-
-        cities.TryGetValue(shipment.SenderCityCode, out var originCity);
-        cities.TryGetValue(shipment.RecipientCityCode, out var destinationCity);
+        var originCity = shipment.SenderCity;
+        var destinationCity = shipment.RecipientCity;
 
         var senderFullName = string.Join(" ", new[]
         {

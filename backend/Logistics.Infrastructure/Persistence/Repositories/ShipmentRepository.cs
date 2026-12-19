@@ -15,13 +15,26 @@ public sealed class ShipmentRepository(LogisticsDbContext context) : IShipmentRe
         return shipment;
     }
 
-    // 🔹 [Oscar Herrera] Consulta un envío por su número de remesa usando AsNoTracking para impresión de guía y factura.
+    // 🔹 [Oscar Herrera] Consulta un envío por su número de remesa incluyendo sus ciudades de origen y destino en una sola consulta SQL.
     public async Task<Shipment?> FindByWaybillNumberAsync(
         long waybillNumber,
         CancellationToken cancellationToken = default)
     {
         return await context.Shipments
             .AsNoTracking()
+            .Include(s => s.SenderCity)
+            .Include(s => s.RecipientCity)
             .FirstOrDefaultAsync(s => s.WaybillNumber == waybillNumber, cancellationToken);
+    }
+
+    // 🔹 [Oscar Herrera] Obtiene todos los envíos con sus ciudades de origen y destino mediante Include en una sola consulta SQL.
+    public async Task<IReadOnlyList<Shipment>> ListAllOrderedAsync(CancellationToken cancellationToken = default)
+    {
+        return await context.Shipments
+            .AsNoTracking()
+            .Include(s => s.SenderCity)
+            .Include(s => s.RecipientCity)
+            .OrderByDescending(s => s.WaybillNumber)
+            .ToListAsync(cancellationToken);
     }
 }
