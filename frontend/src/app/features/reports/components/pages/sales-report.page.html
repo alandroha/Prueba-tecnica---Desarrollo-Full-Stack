@@ -2,19 +2,12 @@
   <header class="page-header">
     <div class="title-row">
       <h1>Reporte de Ventas</h1>
-      <span class="count-pill">{{ sales().length }} registradas</span>
     </div>
     <p>Consulta las transacciones registradas, audita los envíos y reimprime guías o facturas.</p>
   </header>
 
-  <app-sales-summary
-    [totalCount]="sales().length"
-    [filteredCount]="filteredSales().length"
-    [totalDeclared]="totalDeclaredInView()"
-    [searchTerm]="searchTerm()"
-    [dateFrom]="dateFrom()"
-    [dateTo]="dateTo()"
-  />
+  <app-sales-summary [totalCount]="sales().length" [filteredCount]="filteredSales().length"
+    [totalDeclared]="totalDeclaredInView()" [searchTerm]="searchTerm()" [dateFrom]="dateFrom()" [dateTo]="dateTo()" />
 
   @if (errorMessage()) {
   <div class="banner-error" role="alert">
@@ -23,23 +16,11 @@
   </div>
   }
 
-  <app-sales-table
-    [items]="filteredSales()"
-    [totalCount]="sales().length"
-    [searchTerm]="searchTerm()"
-    [dateFrom]="dateFrom()"
-    [dateTo]="dateTo()"
-    [isLoading]="isLoading()"
-    [isLoadingDocument]="isLoadingDocument()"
-    (searchChange)="searchTerm.set($event)"
-    (dateFromChange)="dateFrom.set($event)"
-    (dateToChange)="dateTo.set($event)"
-    (clearDates)="clearDateRange()"
-    (refresh)="loadSales()"
-    (exportCsv)="exportCsv()"
-    (printWaybill)="openWaybill($event)"
-    (printInvoice)="openInvoice($event)"
-  />
+  <app-sales-table [items]="filteredSales()" [totalCount]="sales().length" [searchTerm]="searchTerm()"
+    [dateFrom]="dateFrom()" [dateTo]="dateTo()" [isLoading]="isLoading()" [isLoadingDocument]="isLoadingDocument()"
+    (searchChange)="searchTerm.set($event)" (dateFromChange)="dateFrom.set($event)" (dateToChange)="dateTo.set($event)"
+    (clearDates)="clearDateRange()" (refresh)="loadSales()" (exportCsv)="exportCsv()"
+    (printWaybill)="openWaybill($event)" (printInvoice)="openInvoice($event)" />
 
   <app-waybill-modal [waybill]="activeWaybill()" (closed)="closeDocumentModal()" />
   <app-invoice-modal [invoice]="activeInvoice()" (closed)="closeDocumentModal()" />

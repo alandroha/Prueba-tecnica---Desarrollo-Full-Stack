@@ -1,7 +1,19 @@
 <div class="login-shell">
   <div class="login-content">
     <section class="login-img">
-      <img src="../../../assets/background.jpg" alt="">
+      <img src="../../../assets/background.jpg" alt="Centro logístico" />
+      <div class="img-overlay" aria-hidden="true"></div>
+
+      <div class="top-brand">
+        <div class="brand-icon">
+          <i class="bi bi-truck" aria-hidden="true"></i>
+        </div>
+        <div class="brand-copy">
+          <strong>Logística</strong>
+          <span>Cadena de Valor</span>
+        </div>
+      </div>
+
       <div class="login-img-text">
         <div class="login-img-title">
           <i class="bi bi-truck" aria-hidden="true"></i>
@@ -10,27 +22,39 @@
         <p class="login-img-subtitle">
           Admisión, liquidación tarifaria y trazabilidad de envíos en tiempo real.
         </p>
+        <div class="feature-pills">
+          <span><i class="bi bi-check2" aria-hidden="true"></i> Trazabilidad</span>
+          <span><i class="bi bi-check2" aria-hidden="true"></i> Tarifas en vivo</span>
+          <span><i class="bi bi-check2" aria-hidden="true"></i> Reportes</span>
+        </div>
       </div>
     </section>
+
     <section class="login-card" aria-labelledby="login-title">
       <header class="login-header">
+        <span class="portal-pill">Portal de Operadores</span>
         <h1 id="login-title">Iniciar Sesión</h1>
-        <p>Ingresa con tus credenciales autorizadas para acceder al módulo de admisión, liquidación y reportes.</p>
+        <p>
+          Ingresa con tus credenciales autorizadas para acceder al módulo de admisión, liquidación y
+          reportes.
+        </p>
       </header>
 
       @if (authStore.errorMessage(); as error) {
       <div class="alert-error" role="alert">
-        {{ error }}
+        <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+        <span>{{ error }}</span>
       </div>
       }
 
       <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate class="login-form">
         <div class="field-group">
-          <div class="form-div"
+          <label for="username" class="field-label">Usuario</label>
+          <div class="input-box"
             [class.error]="loginForm.controls.username.touched && loginForm.controls.username.invalid">
-            <input id="username" type="text" class="form-input" formControlName="username" autocomplete="username"
-              placeholder=" " (input)="onFieldInput()" />
-            <label for="username" class="form-label">Usuario</label>
+            <i class="bi bi-person input-icon" aria-hidden="true"></i>
+            <input id="username" type="text" formControlName="username" autocomplete="username"
+              placeholder="operador.logistica" (input)="onFieldInput()" />
           </div>
           @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
           <span class="field-error">Ingresa un usuario válido (mínimo 3 caracteres).</span>
@@ -38,11 +62,12 @@
         </div>
 
         <div class="field-group">
-          <div class="form-div password-div"
+          <label for="password" class="field-label">Contraseña</label>
+          <div class="input-box"
             [class.error]="loginForm.controls.password.touched && loginForm.controls.password.invalid">
-            <input id="password" [type]="showPassword() ? 'text' : 'password'" class="form-input"
-              formControlName="password" autocomplete="current-password" placeholder=" " (input)="onFieldInput()" />
-            <label for="password" class="form-label">Contraseña</label>
+            <i class="bi bi-lock input-icon" aria-hidden="true"></i>
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+              autocomplete="current-password" placeholder="••••••••••••" (input)="onFieldInput()" />
             <button type="button" class="toggle-btn" (click)="togglePasswordVisibility()"
               [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Ver contraseña'">
               <i class="bi" [class.bi-eye-slash]="showPassword()" [class.bi-eye]="!showPassword()"></i>
@@ -54,10 +79,15 @@
         </div>
 
         <button type="submit" class="btn-primary" [disabled]="authStore.isLoading()">
-          {{ authStore.isLoading() ? 'Autenticando...' : 'Ingresar al sistema' }}
+          <span>{{ authStore.isLoading() ? 'Autenticando...' : 'Ingresar al sistema' }}</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </button>
       </form>
+
+      <footer class="login-footer">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Conexión segura · Autenticación JWT</span>
+      </footer>
     </section>
   </div>
-
 </div>

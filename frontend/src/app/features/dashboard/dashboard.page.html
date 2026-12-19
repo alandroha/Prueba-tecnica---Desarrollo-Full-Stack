@@ -1,20 +1,98 @@
-<section class="content-card">
-  <h1>Bienvenido al Panel Logístico</h1>
-  <p>
-    Sesión autenticada correctamente (HU-01). Esta ruta está protegida por
-    <code>authGuard</code> (<code>CanActivateFn</code>) y las peticiones HTTP adjuntan
-    automáticamente el <code>Bearer &lt;token&gt;</code> mediante <code>authInterceptor</code>.
-  </p>
-
-  <button type="button" class="verify-btn" (click)="verifySessionWithBackend()">
-    <i class="bi bi-shield-check" aria-hidden="true"></i>
-    <span>Validar token contra GET /api/auth/me</span>
-  </button>
-
-  @if (sessionVerifiedMessage(); as msg) {
-    <div class="success-box">
-      <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-      <span>{{ msg }}</span>
+<div class="dashboard-container">
+  <header class="page-top">
+    <div class="title-row">
+      <h1>Inicio</h1>
     </div>
-  }
-</section>
+  </header>
+
+  <section class="hero-banner" aria-label="Bienvenida al panel logístico">
+    <div class="hero-content">
+      <span class="hero-badge">Portal de Operadores · Cadena de Valor</span>
+      <h2>Bienvenido al Panel Logístico</h2>
+      <p>
+        Gestiona la admisión de envíos, calcula liquidaciones tarifarias en tiempo real y emite
+        guías de transporte y facturas desde un solo lugar.
+      </p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <i class="bi bi-truck"></i>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Indicadores operativos">
+    <article class="kpi-card">
+      <div class="kpi-icon blue">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-label">Envíos Hoy</span>
+        <strong class="kpi-value">{{ isLoading() ? '—' : todayShipmentsCount() }}</strong>
+        <small class="kpi-sub">{{ sales().length }} remesas registradas</small>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-icon green">
+        <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-label">Facturación del Día</span>
+        <strong class="kpi-value">
+          {{ isLoading() ? '—' : (todayBillingTotal() | currency: 'COP' : 'symbol-narrow' : '1.0-0') }}
+        </strong>
+        <small class="kpi-sub">COP · IVA incluido</small>
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-icon indigo">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-label">Cobertura Activa</span>
+        <strong class="kpi-value">{{ isLoading() ? '—' : citiesCount() + ' Ciudades' }}</strong>
+        <small class="kpi-sub">Rutas nacionales vigentes</small>
+      </div>
+    </article>
+  </section>
+
+  <section class="modules-section" aria-label="Accesos directos a los módulos">
+    <div class="section-heading">
+      <h2>¿Qué puedes hacer en la plataforma?</h2>
+      <p>Accesos directos a los módulos de operación</p>
+    </div>
+
+    <div class="modules-grid">
+      <a routerLink="/shipments" class="module-card">
+        <div class="module-icon blue">
+          <i class="bi bi-box-seam" aria-hidden="true"></i>
+        </div>
+        <h3>Registrar Envío</h3>
+        <p>
+          Ingresa dimensiones, peso y valor declarado con pre-liquidación automática de tarifas en
+          vivo.
+        </p>
+        <span class="module-link">
+          <span>Ir al módulo</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </span>
+      </a>
+
+      <a routerLink="/reports" class="module-card">
+        <div class="module-icon crimson">
+          <i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i>
+        </div>
+        <h3>Reporte de Ventas</h3>
+        <p>
+          Audita transacciones registradas, filtra por origen, destino o fechas y reimprime guías o
+          facturas.
+        </p>
+        <span class="module-link">
+          <span>Consultar reportes</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </span>
+      </a>
+    </div>
+  </section>
+</div>

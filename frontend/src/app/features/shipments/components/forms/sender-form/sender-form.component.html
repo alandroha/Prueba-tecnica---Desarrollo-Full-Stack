@@ -6,27 +6,26 @@
 
   <div class="form-grid">
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('documentType')">
-        <select id="sender-doc-type" class="form-input" formControlName="documentType">
+      <label for="sender-doc-type" class="field-label">Tipo de Documento *</label>
+      <div class="input-box" [class.error]="isInvalid('documentType')">
+        <select id="sender-doc-type" formControlName="documentType">
           @for (type of documentTypes(); track type) {
             <option [value]="type">{{ type }}</option>
           }
         </select>
-        <label for="sender-doc-type" class="form-label">Tipo de Documento *</label>
       </div>
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('documentNumber')">
+      <label for="sender-doc-num" class="field-label">Número de Documento *</label>
+      <div class="input-box" [class.error]="isInvalid('documentNumber')">
         <input
           id="sender-doc-num"
           type="text"
-          class="form-input"
           formControlName="documentNumber"
           [appStrictInput]="docInputMode()"
-          placeholder=" "
+          placeholder="Ej: 1020304050"
         />
-        <label for="sender-doc-num" class="form-label">Número de Documento *</label>
       </div>
       @if (isInvalid('documentNumber')) {
         <span class="field-error">Número de documento obligatorio.</span>
@@ -34,16 +33,15 @@
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('firstName')">
+      <label for="sender-first-name" class="field-label">Primer Nombre *</label>
+      <div class="input-box" [class.error]="isInvalid('firstName')">
         <input
           id="sender-first-name"
           type="text"
-          class="form-input"
           formControlName="firstName"
           appStrictInput="letters"
-          placeholder=" "
+          placeholder="Solo letras"
         />
-        <label for="sender-first-name" class="form-label">Primer Nombre *</label>
       </div>
       @if (isInvalid('firstName')) {
         <span class="field-error">Obligatorio (solo letras).</span>
@@ -51,30 +49,28 @@
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('middleName')">
+      <label for="sender-middle-name" class="field-label">Segundo Nombre</label>
+      <div class="input-box" [class.error]="isInvalid('middleName')">
         <input
           id="sender-middle-name"
           type="text"
-          class="form-input"
           formControlName="middleName"
           appStrictInput="letters"
-          placeholder=" "
+          placeholder="Opcional"
         />
-        <label for="sender-middle-name" class="form-label">Segundo Nombre</label>
       </div>
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('lastName')">
+      <label for="sender-last-name" class="field-label">Primer Apellido *</label>
+      <div class="input-box" [class.error]="isInvalid('lastName')">
         <input
           id="sender-last-name"
           type="text"
-          class="form-input"
           formControlName="lastName"
           appStrictInput="letters"
-          placeholder=" "
+          placeholder="Solo letras"
         />
-        <label for="sender-last-name" class="form-label">Primer Apellido *</label>
       </div>
       @if (isInvalid('lastName')) {
         <span class="field-error">Obligatorio (solo letras).</span>
@@ -82,28 +78,27 @@
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('secondLastName')">
+      <label for="sender-second-last-name" class="field-label">Segundo Apellido</label>
+      <div class="input-box" [class.error]="isInvalid('secondLastName')">
         <input
           id="sender-second-last-name"
           type="text"
-          class="form-input"
           formControlName="secondLastName"
           appStrictInput="letters"
-          placeholder=" "
+          placeholder="Opcional"
         />
-        <label for="sender-second-last-name" class="form-label">Segundo Apellido</label>
       </div>
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('cityCode')">
-        <select id="sender-city" class="form-input" formControlName="cityCode">
+      <label for="sender-city" class="field-label">Ciudad Origen *</label>
+      <div class="input-box" [class.error]="isInvalid('cityCode')">
+        <select id="sender-city" formControlName="cityCode">
           <option value="" disabled>Seleccione una ciudad...</option>
           @for (city of cities(); track city.code) {
             <option [value]="city.code">{{ city.name }} ({{ city.department }})</option>
           }
         </select>
-        <label for="sender-city" class="form-label">Ciudad Origen *</label>
       </div>
       @if (isInvalid('cityCode')) {
         <span class="field-error">Selecciona la ciudad de origen.</span>
@@ -111,16 +106,15 @@
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('address')">
+      <label for="sender-address" class="field-label">Dirección Origen *</label>
+      <div class="input-box" [class.error]="isInvalid('address')">
         <input
           id="sender-address"
           type="text"
-          class="form-input"
           formControlName="address"
           appStrictInput="address"
-          placeholder=" "
+          placeholder="Ej: Calle 26 # 68-45"
         />
-        <label for="sender-address" class="form-label">Dirección Origen *</label>
       </div>
       @if (isInvalid('address')) {
         <span class="field-error">La dirección es obligatoria.</span>
@@ -128,16 +122,15 @@
     </div>
 
     <div class="field-group">
-      <div class="form-div" [class.error]="isInvalid('phone')">
+      <label for="sender-phone" class="field-label">Teléfono *</label>
+      <div class="input-box" [class.error]="isInvalid('phone')">
         <input
           id="sender-phone"
           type="text"
-          class="form-input"
           formControlName="phone"
           appStrictInput="digits"
-          placeholder=" "
+          placeholder="Ej: 3001234567"
         />
-        <label for="sender-phone" class="form-label">Teléfono *</label>
       </div>
       @if (isInvalid('phone')) {
         <span class="field-error">Obligatorio (solo números).</span>

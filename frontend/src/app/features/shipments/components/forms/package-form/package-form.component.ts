@@ -28,6 +28,7 @@ export interface LiquidationPreview {
 export class PackageFormComponent {
   private readonly fb = inject(FormBuilder);
 
+  // Acceso a los parametros
   readonly parameters = input<LiquidationParametersConfig | null>(null);
 
   readonly maxVolumeM3 = computed(() => this.parameters()?.maxVolumeM3 ?? 1.2);
